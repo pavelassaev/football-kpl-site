@@ -1,0 +1,102 @@
+{{define "content"}}
+{{$m := .Data.Match}}{{$t := .Data.Type}}
+<div class="page-head">
+  <div class="wrap">
+    <div>
+      <div class="crumbs"><a href="/tickets">Билеты</a> / <a href="/tickets/{{$m.ID}}">Выбор</a> / Оплата</div>
+      <h1 style="font-size:26px;">Оплата заказа</h1>
+    </div>
+  </div>
+</div>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="tickets-grid">
+
+      <div class="pay-card">
+        {{if .Err}}<div class="alert err">{{.Err}}</div>{{end}}
+
+        <div class="card-visual">
+          <div class="flex between items-center">
+            <span style="font-family:var(--font-mono); font-size:11px; letter-spacing:.1em;">QPL PAY</span>
+            <span style="font-family:var(--font-display); font-weight:800;">VISA</span>
+          </div>
+          <div class="cnum" id="vNum">•••• •••• •••• ••••</div>
+          <div class="crow">
+            <div><div class="lbl">Владелец</div><div id="vHolder">ИМЯ ФАМИЛИЯ</div></div>
+            <div><div class="lbl">Срок</div><div id="vExp">ММ/ГГ</div></div>
+          </div>
+        </div>
+
+        <form method="post" action="/checkout/pay" id="payForm">
+          <input type="hidden" name="match_id" value="{{$m.ID}}">
+          <input type="hidden" name="ticket_type_id" value="{{$t.ID}}">
+          <input type="hidden" name="qty" value="{{.Data.Qty}}">
+
+          <div class="field">
+            <label>Имя владельца карты</label>
+            <input class="input" type="text" name="card_holder" id="fHolder" placeholder="IVAN IVANOV" required>
+          </div>
+          <div class="field">
+            <label>Номер карты</label>
+            <input class="input mono" type="text" name="card_number" id="fNum" inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="23" required>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>Срок действия</label>
+              <input class="input mono" type="text" name="card_exp" id="fExp" placeholder="12/28" maxlength="5" required>
+            </div>
+            <div class="field">
+              <label>CVC</label>
+              <input class="input mono" type="text" name="card_cvc" id="fCvc" inputmode="numeric" placeholder="123" maxlength="4" required>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block btn-lg mt" type="submit">Оплатить {{money .Data.Total}}</button>
+          <p class="muted" style="font-size:12px; text-align:center; margin:12px 0 0;">🔒 Это прототип оплаты. Тестовая карта: <b>4242 4242 4242 4242</b>, любой срок и CVC.</p>
+        </form>
+      </div>
+
+      <div class="summary">
+        <h3>Детали заказа</h3>
+        <div class="line"><span>Матч</span><span style="text-align:right; max-width:60%;">{{$m.Home.Name}} — {{$m.Away.Name}}</span></div>
+        <div class="line"><span>Дата</span><span>{{ruDateShort $m.Date}}, {{ruTime $m.Date}}</span></div>
+        <div class="line"><span>Категория</span><span>{{$t.Name}}</span></div>
+        <div class="line"><span>Цена за билет</span><span>{{money $t.Price}}</span></div>
+        <div class="line"><span>Количество</span><span>{{.Data.Qty}} шт.</span></div>
+        <div class="line total"><span>К оплате</span><span>{{money .Data.Total}}</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var num = document.getElementById('fNum');
+  var holder = document.getElementById('fHolder');
+  var exp = document.getElementById('fExp');
+  var vNum = document.getElementById('vNum');
+  var vHolder = document.getElementById('vHolder');
+  var vExp = document.getElementById('vExp');
+
+  num.addEventListener('input', function(){
+    var d = num.value.replace(/\D/g,'').slice(0,19);
+    num.value = d.replace(/(.{4})/g,'$1 ').trim();
+    vNum.textContent = num.value || '•••• •••• •••• ••••';
+  });
+  holder.addEventListener('input', function(){
+    holder.value = holder.value.toUpperCase();
+    vHolder.textContent = holder.value || 'ИМЯ ФАМИЛИЯ';
+  });
+  exp.addEventListener('input', function(){
+    var d = exp.value.replace(/\D/g,'').slice(0,4);
+    if(d.length >= 3) d = d.slice(0,2) + '/' + d.slice(2);
+    exp.value = d;
+    vExp.textContent = exp.value || 'ММ/ГГ';
+  });
+  document.getElementById('fCvc').addEventListener('input', function(e){
+    e.target.value = e.target.value.replace(/\D/g,'').slice(0,4);
+  });
+})();
+</script>
+{{end}}

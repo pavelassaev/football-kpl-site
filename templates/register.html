@@ -1,0 +1,27 @@
+{{define "content"}}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>Регистрация</h1>
+    <p class="muted" style="margin-top:0;">Создайте аккаунт болельщика QPL.</p>
+    {{if .Err}}<div class="alert err">{{.Err}}</div>{{end}}
+    <form method="post" action="/register">
+      <input type="hidden" name="next" value="{{.Data.Next}}">
+      <div class="field">
+        <label>Имя</label>
+        <input class="input" type="text" name="name" value="{{.Data.Name}}" placeholder="Ваше имя" required autofocus>
+      </div>
+      <div class="field">
+        <label>E-mail</label>
+        <input class="input" type="email" name="email" value="{{.Data.Email}}" placeholder="you@example.com" required>
+      </div>
+      <div class="field">
+        <label>Пароль</label>
+        <input class="input" type="password" name="password" placeholder="минимум 6 символов" required>
+        <span class="hint">Пароль хранится в виде безопасного хеша (bcrypt).</span>
+      </div>
+      <button class="btn btn-primary btn-block btn-lg" type="submit">Создать аккаунт</button>
+    </form>
+    <div class="auth-switch">Уже есть аккаунт? <a href="/login">Войти</a></div>
+  </div>
+</div>
+{{end}}

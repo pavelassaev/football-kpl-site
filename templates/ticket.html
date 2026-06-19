@@ -1,0 +1,48 @@
+{{define "content"}}
+{{$o := .Data.Order}}{{$m := $o.Match}}
+<section class="section">
+  <div class="wrap" style="max-width:620px;">
+    {{if .Data.IsNew}}
+    <div class="alert ok" style="display:flex; align-items:center; gap:12px; padding:16px 18px;">
+      <span style="font-size:22px;">✓</span>
+      <div><strong>Оплата прошла успешно!</strong><br><span style="font-size:13px;">Билет добавлен в личный кабинет. Покажите QR-код на входе.</span></div>
+    </div>
+    {{end}}
+
+    <div class="ticket-stub mt">
+      <div class="ts-head">
+        <div class="brand">
+          <span class="mark" style="width:28px;height:28px;"></span>
+          <span class="word" style="color:#fff;">QPL<b style="color:var(--accent);">.</b></span>
+        </div>
+        <span class="mono" style="font-size:13px;">{{$o.Code}}</span>
+      </div>
+      <div class="ts-body">
+        <div>
+          <div class="flex items-center" style="gap:12px; margin-bottom:16px;">
+            {{template "crest" dict "T" $m.Home "Size" "lg"}}
+            <div>
+              <div style="font-family:var(--font-display); font-weight:800; font-size:18px;">{{$m.Home.Name}} — {{$m.Away.Name}}</div>
+              <div class="muted" style="font-size:13px;">Тур {{$m.Round}} · {{$m.Stadium}}</div>
+            </div>
+          </div>
+          <dl class="dl">
+            <dt>Дата</dt><dd>{{ruWeekday $m.Date}}, {{ruDate $m.Date}}</dd>
+            <dt>Начало</dt><dd>{{ruTime $m.Date}}</dd>
+            <dt>Категория</dt><dd>{{$o.TypeName}} · {{$o.Sector}}</dd>
+            <dt>Билетов</dt><dd>{{$o.Qty}} шт.</dd>
+            <dt>Сумма</dt><dd>{{money $o.Total}}</dd>
+            <dt>Статус</dt><dd><span class="badge-status paid">оплачено</span></dd>
+          </dl>
+        </div>
+        <div class="qr"><div class="grid"></div></div>
+      </div>
+    </div>
+
+    <div class="flex gap mt-lg" style="gap:12px;">
+      <a class="btn btn-ghost" href="/account">← В личный кабинет</a>
+      <a class="btn btn-outline" href="/tickets">Купить ещё билеты</a>
+    </div>
+  </div>
+</section>
+{{end}}

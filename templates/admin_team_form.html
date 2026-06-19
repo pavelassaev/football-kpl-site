@@ -1,0 +1,26 @@
+{{define "content"}}
+{{$t := .Data.Team}}
+<div class="admin-head">
+  <h1>{{if $t}}Редактирование: {{$t.Name}}{{else}}Новая команда{{end}}</h1>
+  <a class="btn btn-ghost btn-sm" href="/admin/teams">← Назад</a>
+</div>
+
+<form method="post" action="/admin/teams/save" class="card pad" style="max-width:640px; background:#fff;">
+  {{if $t}}<input type="hidden" name="id" value="{{$t.ID}}">{{end}}
+  <div class="row-2">
+    <div class="field"><label>Название</label><input class="input" name="name" value="{{if $t}}{{$t.Name}}{{end}}" required></div>
+    <div class="field"><label>Монограмма (3 буквы)</label><input class="input" name="short" maxlength="4" value="{{if $t}}{{$t.Short}}{{end}}" placeholder="КАЙ" required></div>
+  </div>
+  <div class="row-2">
+    <div class="field"><label>Город</label><input class="input" name="city" value="{{if $t}}{{$t.City}}{{end}}" required></div>
+    <div class="field"><label>Цвет клуба</label><input class="input" type="color" name="color" value="{{if $t}}{{$t.Color}}{{else}}#0a8f4f{{end}}" style="height:46px; padding:5px;"></div>
+  </div>
+  <div class="field"><label>Стадион</label><input class="input" name="stadium" value="{{if $t}}{{$t.Stadium}}{{end}}" required></div>
+  <div class="row-2">
+    <div class="field"><label>Вместимость</label><input class="input" type="number" name="capacity" value="{{if $t}}{{$t.Capacity}}{{end}}" required></div>
+    <div class="field"><label>Год основания</label><input class="input" type="number" name="founded" value="{{if $t}}{{$t.Founded}}{{end}}" required></div>
+  </div>
+  <div class="field"><label>Главный тренер</label><input class="input" name="coach" value="{{if $t}}{{$t.Coach}}{{end}}"></div>
+  <button class="btn btn-primary btn-lg mt" type="submit">Сохранить</button>
+</form>
+{{end}}

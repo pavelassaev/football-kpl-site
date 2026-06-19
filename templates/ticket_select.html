@@ -1,0 +1,103 @@
+{{define "content"}}
+{{$m := .Data.Match}}
+<div class="page-head">
+  <div class="wrap">
+    <div>
+      <div class="crumbs"><a href="/tickets">Билеты</a> / {{$m.Home.Name}} — {{$m.Away.Name}}</div>
+      <h1 style="font-size:26px;">Выбор билетов</h1>
+    </div>
+  </div>
+</div>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="card pad" style="margin-bottom:24px; display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+      <div class="flex items-center" style="gap:14px;">
+        {{template "crest" dict "T" $m.Home "Size" "lg"}}
+        <strong style="font-family:var(--font-display); font-size:18px;">{{$m.Home.Name}}</strong>
+        <span class="vs-box">—</span>
+        <strong style="font-family:var(--font-display); font-size:18px;">{{$m.Away.Name}}</strong>
+        {{template "crest" dict "T" $m.Away "Size" "lg"}}
+      </div>
+      <div class="muted" style="margin-left:auto; font-size:14px;">{{ruWeekday $m.Date}}, {{ruDate $m.Date}} · {{ruTime $m.Date}} · {{$m.Stadium}}</div>
+    </div>
+
+    <form method="post" action="/checkout" id="ticketForm">
+      <input type="hidden" name="match_id" value="{{$m.ID}}">
+      <input type="hidden" name="qty" id="qtyInput" value="1">
+      <div class="tickets-grid">
+
+        <div>
+          <h2 style="font-size:20px; margin-bottom:16px;">Категория</h2>
+          {{range $i, $t := .Data.Types}}
+          <label class="cat-option {{if eq $i 0}}sel{{end}}">
+            <input type="radio" name="ticket_type_id" value="{{$t.ID}}" data-price="{{$t.Price}}" data-name="{{$t.Name}}" {{if eq $i 0}}checked{{end}} hidden>
+            <span class="swatch" style="background:{{$t.Color}};"></span>
+            <span class="ci">
+              <span class="cn">{{$t.Name}}</span>
+              <span class="cd">{{$t.Sector}} · свободно {{num $t.Available}}</span>
+            </span>
+            <span class="price">{{num $t.Price}}<small> ₸</small></span>
+          </label>
+          {{end}}
+        </div>
+
+        <div class="summary">
+          <h3>Ваш заказ</h3>
+          <div class="line"><span>Матч</span><span style="text-align:right; max-width:60%;">{{$m.Home.Short}} — {{$m.Away.Short}}</span></div>
+          <div class="line"><span>Категория</span><span id="sumCat">—</span></div>
+          <div class="line"><span>Цена за билет</span><span id="sumPrice">—</span></div>
+          <div class="line" style="align-items:center;">
+            <span>Количество</span>
+            <span class="qty">
+              <button type="button" id="qMinus">−</button>
+              <span id="qVal">1</span>
+              <button type="button" id="qPlus">+</button>
+            </span>
+          </div>
+          <div class="line total"><span>Итого</span><span id="sumTotal">—</span></div>
+          <button class="btn btn-primary btn-block btn-lg mt" type="submit">Перейти к оплате →</button>
+          <p class="muted" style="font-size:12px; text-align:center; margin:12px 0 0;">До 6 билетов в одном заказе. Оплата — прототип, реальные деньги не списываются.</p>
+        </div>
+
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+(function(){
+  var form = document.getElementById('ticketForm');
+  var radios = form.querySelectorAll('input[name="ticket_type_id"]');
+  var qty = 1, max = 6;
+  var qVal = document.getElementById('qVal');
+  var qtyInput = document.getElementById('qtyInput');
+  var sumCat = document.getElementById('sumCat');
+  var sumPrice = document.getElementById('sumPrice');
+  var sumTotal = document.getElementById('sumTotal');
+
+  function fmt(n){ return n.toLocaleString('ru-RU').replace(/,/g,' ') + ' ₸'; }
+  function selected(){ return form.querySelector('input[name="ticket_type_id"]:checked'); }
+  function update(){
+    var r = selected();
+    if(!r) return;
+    var price = parseInt(r.dataset.price, 10);
+    sumCat.textContent = r.dataset.name;
+    sumPrice.textContent = fmt(price);
+    sumTotal.textContent = fmt(price * qty);
+    qVal.textContent = qty;
+    qtyInput.value = qty;
+  }
+  radios.forEach(function(r){
+    r.addEventListener('change', function(){
+      form.querySelectorAll('.cat-option').forEach(function(o){ o.classList.remove('sel'); });
+      r.closest('.cat-option').classList.add('sel');
+      update();
+    });
+  });
+  document.getElementById('qMinus').addEventListener('click', function(){ if(qty>1){qty--; update();} });
+  document.getElementById('qPlus').addEventListener('click', function(){ if(qty<max){qty++; update();} });
+  update();
+})();
+</script>
+{{end}}

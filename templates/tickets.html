@@ -1,0 +1,33 @@
+{{define "content"}}
+<div class="page-head">
+  <div class="wrap">
+    <div>
+      <div class="crumbs"><a href="/">{{$.T "nav.home"}}</a> / {{$.T "nav.tickets"}}</div>
+      <h1>{{$.T "p.tickets"}}</h1>
+    </div>
+    <span class="muted">{{$.T "p.tickets_sub"}}</span>
+  </div>
+</div>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="card" style="overflow:hidden;">
+      <div class="fixtures">
+        {{range .Data.Rows}}
+        {{$m := .Match}}
+        <div class="fixture" style="grid-template-columns: 96px 1fr 96px 1fr 160px;">
+          <div class="fx-date">{{ruWeekday $m.Date}}, {{ruDateShort $m.Date}}<br>{{ruTime $m.Date}}</div>
+          <div class="fx-home">{{$m.Home.Name}} {{template "crest" dict "T" $m.Home "Size" "sm"}}</div>
+          <div class="fx-mid"><span class="vs-box">VS</span></div>
+          <div class="fx-away">{{template "crest" dict "T" $m.Away "Size" "sm"}} {{$m.Away.Name}}</div>
+          <div class="fx-action flex items-center" style="justify-content:flex-end; gap:12px;">
+            <span style="text-align:right; line-height:1.2;"><span style="font-weight:800; font-family:var(--font-display);">от {{money .MinPrice}}</span><br><span class="muted" style="font-size:11px;">свободно {{num .Left}}</span></span>
+            <a class="btn btn-primary btn-sm" href="/tickets/{{$m.ID}}">Купить</a>
+          </div>
+        </div>
+        {{end}}
+      </div>
+    </div>
+  </div>
+</section>
+{{end}}

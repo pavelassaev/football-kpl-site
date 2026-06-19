@@ -1,0 +1,134 @@
+{{define "base"}}<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{.Title}} · Qazaqstan Premier League</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="langs">
+      <a class="lang {{if eq .Lang "ru"}}active{{end}}" href="/lang/ru">RU</a>
+      <a class="lang {{if eq .Lang "kz"}}active{{end}}" href="/lang/kz">KZ</a>
+      <a class="lang {{if eq .Lang "en"}}active{{end}}" href="/lang/en">EN</a>
+    </div>
+    <div class="util">
+      <a>{{$.T "top.season"}}</a>
+      {{if .User}}
+        <a href="/account">{{.User.Name}}</a>
+        {{if .User.IsAdmin}}<a href="/admin">{{$.T "top.admin"}}</a>{{end}}
+        <form method="post" action="/logout" style="display:inline;"><button class="lang" style="background:none;border:none;color:inherit;cursor:pointer;font-family:var(--font-mono);">{{$.T "top.logout"}}</button></form>
+      {{else}}
+        <a href="/login">{{$.T "top.login"}}</a>
+      {{end}}
+    </div>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <span class="mark"></span>
+      <span>
+        <span class="word">QPL<b>.</b></span>
+        <span class="sub">Qazaqstan Premier League</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a class="{{if eq .Active "home"}}active{{end}}" href="/">{{$.T "nav.home"}}</a>
+      <a class="{{if eq .Active "standings"}}active{{end}}" href="/standings">{{$.T "nav.table"}}</a>
+      <a class="{{if eq .Active "matches"}}active{{end}}" href="/matches">{{$.T "nav.matches"}}</a>
+      <a class="{{if eq .Active "clubs"}}active{{end}}" href="/clubs">{{$.T "nav.clubs"}}</a>
+      <a class="{{if eq .Active "scorers"}}active{{end}}" href="/scorers">{{$.T "nav.scorers"}}</a>
+      <a class="{{if eq .Active "news"}}active{{end}}" href="/news">{{$.T "nav.news"}}</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn-primary btn-sm" href="/tickets">{{$.T "nav.tickets"}}</a>
+    </div>
+  </div>
+</header>
+
+<main>
+{{template "content" .}}
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/">
+        <span class="mark"></span>
+        <span>
+          <span class="word">QPL<b>.</b></span>
+          <span class="sub">Qazaqstan Premier League</span>
+        </span>
+      </a>
+      <p style="margin-top:16px; max-width:30ch; font-size:14px;">{{$.T "f.tagline"}}</p>
+    </div>
+    <div>
+      <h4>{{$.T "f.league"}}</h4>
+      <a href="/standings">{{$.T "home.standings"}}</a>
+      <a href="/matches">{{$.T "f.calendar"}}</a>
+      <a href="/clubs">{{$.T "nav.clubs"}}</a>
+      <a href="/scorers">{{$.T "nav.scorers"}}</a>
+    </div>
+    <div>
+      <h4>{{$.T "f.fans"}}</h4>
+      <a href="/tickets">{{$.T "nav.tickets"}}</a>
+      <a href="/news">{{$.T "nav.news"}}</a>
+      <a href="/account">{{$.T "f.account"}}</a>
+    </div>
+    <div>
+      <h4>{{$.T "f.season"}}</h4>
+      <a>2026 / {{$.T "nav.table"}}</a>
+      <a>{{$.T "f.s_clubs"}}</a>
+      <a>{{$.T "f.s_proj"}}</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="foot-bottom">
+      <span>{{$.T "f.rights"}}</span>
+      <span class="mono">Go · SQLite · html/template</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Виртуальный помощник «Дос» ===== -->
+<div id="qpl-assistant" class="qa" data-open="false" data-lang="{{.Lang}}">
+  <button class="qa-launcher" id="qaLauncher" aria-label="Открыть помощника">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C7 3 3 6.4 3 10.6c0 2.2 1.1 4.1 2.9 5.5L5 21l4.3-2.2c.85.2 1.76.3 2.7.3 5 0 9-3.4 9-7.6S17 3 12 3Z" fill="currentColor"/><circle cx="8.5" cy="10.5" r="1.2" fill="#0a8f4f"/><circle cx="12" cy="10.5" r="1.2" fill="#0a8f4f"/><circle cx="15.5" cy="10.5" r="1.2" fill="#0a8f4f"/></svg>
+    <span>{{$.T "qa.launcher"}}</span>
+  </button>
+  <div class="qa-panel" role="dialog" aria-label="Виртуальный помощник Дос">
+    <div class="qa-head">
+      <div class="qa-id">
+        <span class="qa-ava">Д</span>
+        <div>
+          <div class="qa-name">{{$.T "qa.name"}}</div>
+          <div class="qa-status">{{$.T "qa.status"}}</div>
+        </div>
+      </div>
+      <button class="qa-close" id="qaClose" aria-label="Свернуть">✕</button>
+    </div>
+    <div class="qa-body" id="qaBody"></div>
+    <div class="qa-chips" id="qaChips"></div>
+    <form class="qa-input" id="qaForm" autocomplete="off">
+      <button type="button" class="qa-mic" id="qaMic" aria-label="{{$.T "qa.voice"}}" title="{{$.T "qa.voice"}}">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <input id="qaText" type="text" placeholder="{{$.T "qa.placeholder"}}" aria-label="Сообщение">
+      <button type="submit" class="qa-send" aria-label="Отправить">→</button>
+    </form>
+  </div>
+</div>
+<script src="/static/js/assistant.js"></script>
+
+</body>
+</html>{{end}}
+
+{{define "crest"}}<span class="crest {{.Size}}" style="{{crestStyle .T.Color}}">{{.T.Short}}</span>{{end}}

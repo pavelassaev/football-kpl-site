@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Админка — превью</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../static/css/styles.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-side">
+    <div class="a-brand"><span class="mark"></span><span class="word">QPL<b style="color:var(--accent);">.</b></span></div>
+    <nav class="flex" style="flex-direction:column; gap:2px;">
+      <a class="active" href="#">Панель</a>
+      <a href="#">Команды</a>
+      <a href="#">Матчи</a>
+      <a href="#">Новости</a>
+      <a href="#">Заказы</a>
+    </nav>
+    <div style="margin-top:24px; padding-top:18px; border-top:1px solid #2a2b30;">
+      <a href="#">← На сайт</a>
+      <a href="#">Выйти</a>
+    </div>
+  </aside>
+  <main class="admin-main">
+    <div class="admin-head"><h1>Панель управления</h1><span class="muted">Сезон 2026</span></div>
+    <div class="stat-row">
+      <div class="stat"><div class="v">14</div><div class="k">Команд</div></div>
+      <div class="stat"><div class="v">63<span style="font-size:16px; color:var(--ink-3);">/91</span></div><div class="k">Матчей сыграно</div></div>
+      <div class="stat"><div class="v">128</div><div class="k">Пользователей</div></div>
+      <div class="stat"><div class="v">486 000 ₸</div><div class="k">Выручка · 73 заказа</div></div>
+    </div>
+    <div class="flex between items-center" style="margin-bottom:14px;">
+      <h2 style="font-size:18px;">Последние заказы</h2>
+      <a class="link" href="#" style="color:var(--accent-ink); font-weight:700;">Все заказы →</a>
+    </div>
+    <div class="data-table">
+      <table>
+        <thead><tr><th>Код</th><th>Покупатель</th><th>Матч</th><th>Кол-во</th><th>Сумма</th><th>Статус</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">QPL-7K2M9X</td><td>Болельщик</td><td>КАЙ — АСТ</td><td>2</td><td><strong>12 000 ₸</strong></td><td><span class="badge-status paid">оплачено</span></td></tr>
+          <tr><td class="mono">QPL-3F8QLT</td><td>Айдос Н.</td><td>ТОБ — АКТ</td><td>1</td><td><strong>6 000 ₸</strong></td><td><span class="badge-status paid">оплачено</span></td></tr>
+          <tr><td class="mono">QPL-9XBV2K</td><td>Мария К.</td><td>ОРД — ТҰР</td><td>4</td><td><strong>12 000 ₸</strong></td><td><span class="badge-status paid">оплачено</span></td></tr>
+          <tr><td class="mono">QPL-5MPW7R</td><td>Ержан С.</td><td>АСТ — АТЫ</td><td>2</td><td><strong>30 000 ₸</strong></td><td><span class="badge-status paid">оплачено</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</body>
+</html>

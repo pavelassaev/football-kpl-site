@@ -1,0 +1,40 @@
+{{define "content"}}
+{{$m := .Data.Match}}
+<div class="admin-head">
+  <h1>Результат матча</h1>
+  <a class="btn btn-ghost btn-sm" href="/admin/matches">← Назад</a>
+</div>
+
+<form method="post" action="/admin/matches/{{$m.ID}}/save" class="card pad" style="max-width:560px; background:#fff;">
+  <div class="flex items-center between" style="margin-bottom:22px;">
+    <div class="flex items-center" style="gap:10px;">{{template "crest" dict "T" $m.Home "Size" "lg"}}<strong>{{$m.Home.Name}}</strong></div>
+    <span class="muted">Тур {{$m.Round}}</span>
+    <div class="flex items-center" style="gap:10px;"><strong>{{$m.Away.Name}}</strong>{{template "crest" dict "T" $m.Away "Size" "lg"}}</div>
+  </div>
+
+  <div class="field">
+    <label>Статус</label>
+    <select class="select" name="status" id="statusSel">
+      <option value="scheduled" {{if eq $m.Status "scheduled"}}selected{{end}}>Запланирован</option>
+      <option value="finished" {{if eq $m.Status "finished"}}selected{{end}}>Завершён</option>
+    </select>
+  </div>
+
+  <div class="row-2" id="scoreFields">
+    <div class="field"><label>Голы {{$m.Home.Short}}</label><input class="input" type="number" min="0" name="home_score" value="{{if $m.HomeScore.Valid}}{{$m.HomeScore.Int64}}{{end}}"></div>
+    <div class="field"><label>Голы {{$m.Away.Short}}</label><input class="input" type="number" min="0" name="away_score" value="{{if $m.AwayScore.Valid}}{{$m.AwayScore.Int64}}{{end}}"></div>
+  </div>
+
+  <button class="btn btn-primary btn-lg mt" type="submit">Сохранить результат</button>
+  <p class="muted" style="font-size:13px; margin-top:12px;">После сохранения турнирная таблица пересчитается автоматически.</p>
+</form>
+
+<script>
+(function(){
+  var sel = document.getElementById('statusSel');
+  var sf = document.getElementById('scoreFields');
+  function t(){ sf.style.opacity = sel.value === 'finished' ? '1' : '.45'; }
+  sel.addEventListener('change', t); t();
+})();
+</script>
+{{end}}

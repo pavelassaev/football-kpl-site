@@ -1,0 +1,27 @@
+{{define "content"}}
+<div class="admin-head">
+  <h1>Заказы</h1>
+  <span class="muted">{{len .Data.Orders}} заказов</span>
+</div>
+<div class="data-table">
+  <table>
+    <thead><tr><th>Код</th><th>Покупатель</th><th>E-mail</th><th>Матч</th><th>Категория</th><th>Кол-во</th><th>Сумма</th><th>Дата</th></tr></thead>
+    <tbody>
+      {{range .Data.Orders}}
+      <tr>
+        <td class="mono">{{.Code}}</td>
+        <td>{{.UserName}}</td>
+        <td class="muted">{{.UserMail}}</td>
+        <td>{{.Match.Home.Short}} — {{.Match.Away.Short}}</td>
+        <td>{{.TypeName}}</td>
+        <td>{{.Qty}}</td>
+        <td><strong>{{money .Total}}</strong></td>
+        <td class="mono" style="white-space:nowrap;">{{ruDateShort .CreatedAt}}</td>
+      </tr>
+      {{else}}
+      <tr><td colspan="8" class="muted" style="text-align:center; padding:24px;">Заказов пока нет</td></tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}

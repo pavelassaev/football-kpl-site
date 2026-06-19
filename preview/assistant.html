@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Помощник — превью</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../static/css/styles.css">
+</head>
+<body>
+<div class="page-head">
+  <div class="wrap"><div><div class="crumbs"><a href="#">Главная</a> / Демонстрация</div><h1>Помощник «Дос» — умный режим</h1></div></div>
+</div>
+<section class="section tight"><div class="wrap"><p class="muted">Превью обновлённого помощника: прогноз матча, голосовой ввод (микрофон), контекстные кнопки. В реальном приложении ответы приходят с Go-сервера на основе базы данных.</p></div></section>
+
+<div id="qpl-assistant" class="qa" data-open="true">
+  <button class="qa-launcher" aria-label="Помощник">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 3C7 3 3 6.4 3 10.6c0 2.2 1.1 4.1 2.9 5.5L5 21l4.3-2.2c.85.2 1.76.3 2.7.3 5 0 9-3.4 9-7.6S17 3 12 3Z" fill="currentColor"/><circle cx="8.5" cy="10.5" r="1.2" fill="#0a8f4f"/><circle cx="12" cy="10.5" r="1.2" fill="#0a8f4f"/><circle cx="15.5" cy="10.5" r="1.2" fill="#0a8f4f"/></svg>
+    <span>Помощник</span>
+  </button>
+  <div class="qa-panel" role="dialog">
+    <div class="qa-head">
+      <div class="qa-id">
+        <span class="qa-ava">Д</span>
+        <div><div class="qa-name">Дос</div><div class="qa-status">Помощник лиги · онлайн</div></div>
+      </div>
+      <button class="qa-close">✕</button>
+    </div>
+    <div class="qa-body">
+      <div class="qa-msg qa-bot">Здравствуйте! Я <b>Дос</b> — виртуальный помощник QPL. Подскажу таблицу, матчи, билеты и бомбардиров, сравню команды и оценю шансы на матч. Чем могу помочь?</div>
+      <div class="qa-msg qa-user">кто фаворит кайрат или астана?</div>
+      <div class="qa-msg qa-bot">📊 Прогноз на матч «Кайрат» — «Астана» (с учётом домашнего поля «Кайрат»):<br>• Победа «Кайрат» — <b>43%</b><br>• Ничья — <b>26%</b><br>• Победа «Астана» — <b>31%</b><br>Ожидаемый счёт: ~ 2:1<br>Вывод: небольшое преимущество у «Кайрат» (~43%).<br><span style="opacity:.7;font-size:12px">Это статистическая оценка по текущей форме, а не гарантия.</span></div>
+      <div class="qa-msg qa-user">а билеты?</div>
+      <div class="qa-msg qa-bot">🎟️ Билеты на матч «Кайрат — Астана» (13 июня 2026):<br>• Фан-сектор — <b>3 000 ₸</b> (свободно 1 240)<br>• Центральная трибуна — <b>6 000 ₸</b> (свободно 980)<br>• VIP-ложа — <b>15 000 ₸</b> (свободно 42)<br><a href="#">Выбрать и купить →</a></div>
+    </div>
+    <div class="qa-chips">
+      <button class="qa-chip">Сравнить команды</button>
+      <button class="qa-chip">Билеты на этот матч</button>
+      <button class="qa-chip">Турнирная таблица</button>
+    </div>
+    <form class="qa-input" onsubmit="return false;">
+      <button type="button" class="qa-mic" title="Голосовой ввод">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <input type="text" placeholder="Спросите о лиге…">
+      <button type="submit" class="qa-send">→</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

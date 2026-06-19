@@ -1,0 +1,27 @@
+{{define "content"}}
+<div class="page-head">
+  <div class="wrap">
+    <div>
+      <div class="crumbs"><a href="/">{{$.T "nav.home"}}</a> / {{$.T "nav.news"}}</div>
+      <h1>{{$.T "p.news"}}</h1>
+    </div>
+  </div>
+</div>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="news-grid">
+      {{range $i, $n := .Data.News}}
+      <a class="news-card {{if eq $i 0}}feature{{end}}" href="/news/{{$n.Slug}}">
+        <div class="news-thumb">{{if $n.Image}}<img src="{{$n.Image}}" alt="{{$n.Title}}">{{else}}<div class="ph"><span>{{lower $n.Category}}</span></div>{{end}}</div>
+        <div class="news-body">
+          <div class="nmeta"><span class="tag-kicker">{{$n.Category}}</span><span>{{ruDateShort $n.PublishedAt}}</span></div>
+          <h3>{{$n.Title}}</h3>
+          <p>{{$n.Excerpt}}</p>
+        </div>
+      </a>
+      {{end}}
+    </div>
+  </div>
+</section>
+{{end}}

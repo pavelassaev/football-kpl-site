@@ -1,0 +1,74 @@
+{{define "content"}}
+{{$t := .Data.Team}}{{$s := .Data.Standing}}
+<div class="page-head" style="background:linear-gradient(180deg, color-mix(in srgb, {{$t.Color}} 12%, #fff), var(--bg-soft));">
+  <div class="wrap">
+    <div class="flex items-center gap" style="gap:22px;">
+      {{template "crest" dict "T" $t "Size" "xl"}}
+      <div>
+        <div class="crumbs"><a href="/clubs">{{$.T "nav.clubs"}}</a> / {{$t.Name}}</div>
+        <h1>{{$t.Name}}</h1>
+        <div class="muted" style="font-size:14px; margin-top:4px;">{{$t.City}} · Основан в {{$t.Founded}} · Тренер: {{$t.Coach}}</div>
+      </div>
+    </div>
+    {{if $s}}
+    <div class="flex gap" style="gap:28px; text-align:center;">
+      <div><div style="font-family:var(--font-display); font-weight:800; font-size:32px;">{{$s.Pos}}</div><div class="muted" style="font-size:12px;">{{$.T "club.place"}}</div></div>
+      <div><div style="font-family:var(--font-display); font-weight:800; font-size:32px;">{{$s.Points}}</div><div class="muted" style="font-size:12px;">{{$.T "club.points"}}</div></div>
+      <div><div style="font-family:var(--font-display); font-weight:800; font-size:32px;">{{$s.Won}}–{{$s.Drawn}}–{{$s.Lost}}</div><div class="muted" style="font-size:12px;">В–Н–П</div></div>
+    </div>
+    {{end}}
+  </div>
+</div>
+
+<section class="section tight">
+  <div class="wrap">
+    <div style="display:grid; grid-template-columns: 1.4fr 1fr; gap:30px; align-items:start;">
+
+      <div>
+        <div class="sec-head"><h2 style="font-size:22px;">{{$.T "club.squad"}}</h2></div>
+        <div class="card" style="overflow:hidden;">
+          <table class="table compact">
+            <thead><tr><th style="width:38px;">#</th><th class="team-col">Игрок</th><th>Поз.</th><th>Матчи</th><th>Голы</th><th>Пас</th></tr></thead>
+            <tbody>
+              {{range .Data.Players}}
+              <tr>
+                <td class="mono" style="color:var(--ink-3);">{{.Number}}</td>
+                <td class="team-col"><strong>{{.Name}}</strong></td>
+                <td><span class="chip">{{.Position}}</span></td>
+                <td>{{.Apps}}</td>
+                <td><strong>{{.Goals}}</strong></td>
+                <td>{{.Assists}}</td>
+              </tr>
+              {{end}}
+            </tbody>
+          </table>
+        </div>
+        <div class="card pad mt" style="display:flex; gap:24px; flex-wrap:wrap;">
+          <div><div class="muted" style="font-size:12px;">{{$.T "club.stadium"}}</div><strong>{{$t.Stadium}}</strong></div>
+          <div><div class="muted" style="font-size:12px;">{{$.T "c.capacity"}}</div><strong>{{num $t.Capacity}}</strong></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-head"><h2 style="font-size:22px;">{{$.T "club.calendar"}}</h2></div>
+        <div class="card" style="overflow:hidden;">
+          <div class="fixtures">
+            {{range .Data.Matches}}
+            <a class="fixture" style="grid-template-columns: 54px 1fr auto; gap:12px;" href="/matches/{{.ID}}">
+              <span class="mono" style="font-size:12px; color:var(--ink-3);">Т{{.Round}}</span>
+              <span style="font-weight:600; font-size:14px;">
+                {{if eq .HomeID $t.ID}}{{.Away.Name}} <span class="muted">({{$.T "club.home_g"}})</span>{{else}}{{.Home.Name}} <span class="muted">({{$.T "club.away_g"}})</span>{{end}}
+              </span>
+              <span>
+                {{if .Played}}<span class="score-box" style="font-size:14px; padding:3px 10px;">{{.HomeScore.Int64}}:{{.AwayScore.Int64}}</span>{{else}}<span class="mono" style="font-size:12px; color:var(--ink-3);">{{ruDateShort .Date}}</span>{{end}}
+              </span>
+            </a>
+            {{end}}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{{end}}

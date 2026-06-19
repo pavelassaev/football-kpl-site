@@ -1,0 +1,39 @@
+{{define "adminbase"}}<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Админка · {{.Title}} · QPL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-side">
+    <div class="a-brand">
+      <span class="mark"></span>
+      <span class="word">QPL<b style="color:var(--accent);">.</b></span>
+    </div>
+    <nav class="flex" style="flex-direction:column; gap:2px;">
+      <a class="{{if eq .Data.Active "dashboard"}}active{{end}}" href="/admin">Панель</a>
+      <a class="{{if eq .Data.Active "teams"}}active{{end}}" href="/admin/teams">Команды</a>
+      <a class="{{if eq .Data.Active "matches"}}active{{end}}" href="/admin/matches">Матчи</a>
+      <a class="{{if eq .Data.Active "news"}}active{{end}}" href="/admin/news">Новости</a>
+      <a class="{{if eq .Data.Active "orders"}}active{{end}}" href="/admin/orders">Заказы</a>
+    </nav>
+    <div style="margin-top:24px; padding-top:18px; border-top:1px solid #2a2b30;">
+      <a href="/">← На сайт</a>
+      <form method="post" action="/logout"><button style="background:none; border:none; color:#b9bbc2; font:inherit; font-weight:600; font-size:14px; padding:10px 12px; cursor:pointer;">Выйти</button></form>
+    </div>
+  </aside>
+  <main class="admin-main">
+    {{template "content" .}}
+  </main>
+</div>
+</body>
+</html>{{end}}
+
+{{define "crest"}}<span class="crest {{.Size}}" style="{{crestStyle .T.Color}}">{{.T.Short}}</span>{{end}}
+

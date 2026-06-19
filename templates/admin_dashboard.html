@@ -1,0 +1,38 @@
+{{define "content"}}
+{{$c := .Data.Counts}}
+<div class="admin-head">
+  <h1>Панель управления</h1>
+  <span class="muted">Сезон 2026</span>
+</div>
+
+<div class="stat-row">
+  <div class="stat"><div class="v">{{$c.Teams}}</div><div class="k">Команд</div></div>
+  <div class="stat"><div class="v">{{$c.Played}}<span style="font-size:16px; color:var(--ink-3);">/{{$c.Matches}}</span></div><div class="k">Матчей сыграно</div></div>
+  <div class="stat"><div class="v">{{$c.Users}}</div><div class="k">Пользователей</div></div>
+  <div class="stat"><div class="v">{{money $c.Revenue}}</div><div class="k">Выручка · {{$c.Orders}} заказов</div></div>
+</div>
+
+<div class="flex between items-center" style="margin-bottom:14px;">
+  <h2 style="font-size:18px;">Последние заказы</h2>
+  <a class="link" href="/admin/orders" style="color:var(--accent-ink); font-weight:700;">Все заказы →</a>
+</div>
+<div class="data-table">
+  <table>
+    <thead><tr><th>Код</th><th>Покупатель</th><th>Матч</th><th>Кол-во</th><th>Сумма</th><th>Статус</th></tr></thead>
+    <tbody>
+      {{range .Data.Orders}}
+      <tr>
+        <td class="mono">{{.Code}}</td>
+        <td>{{.UserName}}</td>
+        <td>{{.Match.Home.Short}} — {{.Match.Away.Short}}</td>
+        <td>{{.Qty}}</td>
+        <td><strong>{{money .Total}}</strong></td>
+        <td><span class="badge-status paid">оплачено</span></td>
+      </tr>
+      {{else}}
+      <tr><td colspan="6" class="muted" style="text-align:center; padding:24px;">Заказов пока нет</td></tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}

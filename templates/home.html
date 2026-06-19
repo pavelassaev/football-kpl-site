@@ -1,0 +1,132 @@
+{{define "content"}}
+{{$d := .Data}}
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+
+      {{with $d.Featured}}
+      <div class="hero-feature">
+        <div class="pitch-lines"></div>
+        <div class="top-row">
+          <span class="chip">{{$.T "c.round"}} {{.Round}} · {{$.T "c.central"}}</span>
+          <span class="chip">{{ruWeekday .Date}}, {{ruDateShort .Date}} · {{ruTime .Date}}</span>
+        </div>
+        <div>
+          <div class="matchup">
+            <a class="side" href="/clubs/{{.Home.Slug}}">
+              {{template "crest" dict "T" .Home "Size" "xl"}}
+              <span class="nm">{{.Home.Name}}</span>
+            </a>
+            <span class="vs">VS</span>
+            <a class="side" href="/clubs/{{.Away.Slug}}">
+              {{template "crest" dict "T" .Away "Size" "xl"}}
+              <span class="nm">{{.Away.Name}}</span>
+            </a>
+          </div>
+          <div class="meta" style="justify-content:center;">
+            <span>📍 <b>{{.Stadium}}</b>, {{.Home.City}}</span>
+            <span>{{$.T "c.capacity"}} <b>{{num .Home.Capacity}}</b></span>
+          </div>
+        </div>
+        <div class="feat-foot">
+          <div class="meta">
+            {{if $d.FeaturedTickets}}<span>{{$.T "c.tickets_from"}} <b>{{money $d.FeaturedTickets}}</b></span>{{end}}
+          </div>
+          <a class="btn btn-primary" href="/tickets/{{.ID}}">{{$.T "c.buy_tickets"}} →</a>
+        </div>
+      </div>
+      {{else}}
+      <div class="hero-feature"><div class="pitch-lines"></div><h1 style="font-size:28px; align-self:center; margin:auto;">Премьер-лига Казахстана</h1></div>
+      {{end}}
+
+      <div class="hero-side">
+        <div class="mini-standings">
+          <div class="mh">
+            <h3>{{$.T "home.standings"}}</h3>
+            <a class="link" href="/standings" style="font-size:13px; color:var(--accent-ink); font-weight:700;">{{$.T "c.full_table"}} →</a>
+          </div>
+          <table class="table compact">
+            <thead><tr><th class="team-col">#</th><th>И</th><th>РМ</th><th>О</th></tr></thead>
+            <tbody>
+              {{range $d.Standings}}
+              <tr class="{{if le .Pos 2}}zone-ucl{{else if le .Pos 4}}zone-uel{{end}}">
+                <td class="team-col posbar"><a class="team-cell" href="/clubs/{{.Team.Slug}}"><span class="pos">{{.Pos}}</span>{{template "crest" dict "T" .Team "Size" "sm"}}{{.Team.Name}}</a></td>
+                <td>{{.Played}}</td><td>{{signed .GD}}</td><td class="pts">{{.Points}}</td>
+              </tr>
+              {{end}}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{{if $d.RoundMatches}}
+<section class="section tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>{{$.T "c.round"}} {{$d.RecentRound}} · {{$.T "home.results"}}</h2>
+      <a class="link" href="/matches">{{$.T "c.all_matches"}} →</a>
+    </div>
+    <div class="results-strip">
+      {{range $d.RoundMatches}}
+      <a class="match-mini" href="/matches/{{.ID}}">
+        <div class="mm-top"><span>{{ruDateShort .Date}}</span><span>{{$.T "c.finished"}}</span></div>
+        <div class="mm-row {{if gt .HomeScore.Int64 .AwayScore.Int64}}win{{else if lt .HomeScore.Int64 .AwayScore.Int64}}lose{{end}}">
+          <span class="t">{{template "crest" dict "T" .Home "Size" "sm"}}{{.Home.Name}}</span><span class="sc">{{.HomeScore.Int64}}</span>
+        </div>
+        <div class="mm-row {{if gt .AwayScore.Int64 .HomeScore.Int64}}win{{else if lt .AwayScore.Int64 .HomeScore.Int64}}lose{{end}}">
+          <span class="t">{{template "crest" dict "T" .Away "Size" "sm"}}{{.Away.Name}}</span><span class="sc">{{.AwayScore.Int64}}</span>
+        </div>
+      </a>
+      {{end}}
+    </div>
+  </div>
+</section>
+{{end}}
+
+<section class="section">
+  <div class="wrap">
+    <div style="display:grid; grid-template-columns: 1fr 340px; gap: 40px; align-items:start;">
+
+      <div>
+        <div class="sec-head">
+          <h2>{{$.T "home.news"}}</h2>
+          <a class="link" href="/news">{{$.T "c.all_news"}} →</a>
+        </div>
+        <div class="news-grid">
+          {{range $i, $n := $d.News}}
+          <a class="news-card {{if eq $i 0}}feature{{end}}" href="/news/{{$n.Slug}}">
+            <div class="news-thumb">{{if $n.Image}}<img src="{{$n.Image}}" alt="{{$n.Title}}">{{else}}<div class="ph"><span>{{lower $n.Category}}</span></div>{{end}}</div>
+            <div class="news-body">
+              <div class="nmeta"><span class="tag-kicker">{{$n.Category}}</span><span>{{ruDateShort $n.PublishedAt}}</span></div>
+              <h3>{{$n.Title}}</h3>
+              {{if eq $i 0}}<p>{{$n.Excerpt}}</p>{{end}}
+            </div>
+          </a>
+          {{end}}
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-head"><h2 style="font-size:22px;">{{$.T "home.scorers"}}</h2></div>
+        <div class="card pad">
+          {{range $i, $p := $d.Scorers}}
+          <div class="scorer-row">
+            <span class="rk">{{add $i 1}}</span>
+            {{template "crest" dict "T" (dict "Color" $p.TeamColor "Short" $p.TeamShort) "Size" ""}}
+            <span class="who"><div class="nm">{{$p.Name}}</div><div class="cl">{{$p.TeamName}}</div></span>
+            <span class="g">{{$p.Goals}}<small>{{$.T "home.goals"}}</small></span>
+          </div>
+          {{end}}
+          <a class="btn btn-ghost btn-block mt" href="/scorers">{{$.T "c.full_list"}}</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{{end}}

@@ -1,0 +1,44 @@
+{{define "content"}}
+{{$a := .Data.Article}}
+<div class="page-head">
+  <div class="wrap">
+    <div style="max-width:760px;">
+      <div class="crumbs"><a href="/news">Новости</a> / {{$a.Category}}</div>
+      <h1 style="font-size:34px; line-height:1.1;">{{$a.Title}}</h1>
+      <div class="muted" style="font-size:14px; margin-top:12px;">{{$a.Author}} · {{ruDate $a.PublishedAt}}</div>
+    </div>
+  </div>
+</div>
+
+<section class="section tight">
+  <div class="wrap">
+    <div style="display:grid; grid-template-columns: 1fr 300px; gap:48px; align-items:start;">
+      <article style="max-width:680px;">
+        {{if $a.Image}}
+        <img src="{{$a.Image}}" alt="{{$a.Title}}" style="width:100%; aspect-ratio:16/8; object-fit:cover; border-radius:var(--r-lg); margin-bottom:26px;">
+        {{else}}
+        <div class="ph" style="aspect-ratio:16/8; border-radius:var(--r-lg); margin-bottom:26px;"><span>фото к материалу</span></div>
+        {{end}}
+        <p style="font-size:18px; font-weight:600; color:var(--ink); margin-top:0;">{{$a.Excerpt}}</p>
+        {{range paras $a.Body}}
+        <p style="font-size:16.5px; line-height:1.7; color:#33343a;">{{.}}</p>
+        {{end}}
+      </article>
+
+      <aside>
+        <div class="sec-head"><h2 style="font-size:18px;">{{$.T "c.all_news"}}</h2></div>
+        <div class="flex" style="flex-direction:column; gap:14px;">
+          {{range .Data.More}}
+          {{if ne .ID $a.ID}}
+          <a href="/news/{{.Slug}}" class="card pad" style="padding:14px 16px;">
+            <div class="tag-kicker" style="font-size:10.5px;">{{.Category}}</div>
+            <div style="font-weight:700; font-size:15px; line-height:1.25; margin-top:5px;">{{.Title}}</div>
+          </a>
+          {{end}}
+          {{end}}
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{{end}}

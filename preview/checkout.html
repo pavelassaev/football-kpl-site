@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Оплата — превью</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../static/css/styles.css">
+</head>
+<body>
+<div class="page-head">
+  <div class="wrap"><div><div class="crumbs"><a href="#">Билеты</a> / <a href="#">Выбор</a> / Оплата</div><h1 style="font-size:26px;">Оплата заказа</h1></div></div>
+</div>
+<section class="section tight">
+  <div class="wrap">
+    <div class="tickets-grid">
+      <div class="pay-card">
+        <div class="card-visual">
+          <div class="flex between items-center"><span style="font-family:var(--font-mono); font-size:11px; letter-spacing:.1em;">QPL PAY</span><span style="font-family:var(--font-display); font-weight:800;">VISA</span></div>
+          <div class="cnum">4242 4242 4242 4242</div>
+          <div class="crow"><div><div class="lbl">Владелец</div><div>IVAN IVANOV</div></div><div><div class="lbl">Срок</div><div>12/28</div></div></div>
+        </div>
+        <form>
+          <div class="field"><label>Имя владельца карты</label><input class="input" type="text" placeholder="IVAN IVANOV" value="IVAN IVANOV"></div>
+          <div class="field"><label>Номер карты</label><input class="input mono" type="text" placeholder="4242 4242 4242 4242" value="4242 4242 4242 4242"></div>
+          <div class="row-2">
+            <div class="field"><label>Срок действия</label><input class="input mono" type="text" value="12/28"></div>
+            <div class="field"><label>CVC</label><input class="input mono" type="text" value="123"></div>
+          </div>
+          <button class="btn btn-primary btn-block btn-lg mt" type="button">Оплатить 12 000 ₸</button>
+          <p class="muted" style="font-size:12px; text-align:center; margin:12px 0 0;">🔒 Это прототип оплаты. Тестовая карта: <b>4242 4242 4242 4242</b>.</p>
+        </form>
+      </div>
+      <div class="summary">
+        <h3>Детали заказа</h3>
+        <div class="line"><span>Матч</span><span style="text-align:right; max-width:60%;">Кайрат — Астана</span></div>
+        <div class="line"><span>Дата</span><span>13 июн, 19:00</span></div>
+        <div class="line"><span>Категория</span><span>Центральная трибуна</span></div>
+        <div class="line"><span>Цена за билет</span><span>6 000 ₸</span></div>
+        <div class="line"><span>Количество</span><span>2 шт.</span></div>
+        <div class="line total"><span>К оплате</span><span>12 000 ₸</span></div>
+      </div>
+    </div>
+
+    <div style="max-width:620px; margin:40px auto 0;">
+      <div class="ticket-stub">
+        <div class="ts-head">
+          <div class="brand"><span class="mark" style="width:28px;height:28px;"></span><span class="word" style="color:#fff;">QPL<b style="color:var(--accent);">.</b></span></div>
+          <span class="mono" style="font-size:13px;">QPL-7K2M9X</span>
+        </div>
+        <div class="ts-body">
+          <div>
+            <div class="flex items-center" style="gap:12px; margin-bottom:16px;">
+              <span class="crest lg" style="--c:#F5C518; color:#15161a;">КАЙ</span>
+              <div><div style="font-family:var(--font-display); font-weight:800; font-size:18px;">Кайрат — Астана</div><div class="muted" style="font-size:13px;">Тур 10 · Центральный стадион</div></div>
+            </div>
+            <dl class="dl">
+              <dt>Дата</dt><dd>Сб, 13 июня 2026</dd>
+              <dt>Начало</dt><dd>19:00</dd>
+              <dt>Категория</dt><dd>Центральная трибуна · Сектор C · D</dd>
+              <dt>Билетов</dt><dd>2 шт.</dd>
+              <dt>Сумма</dt><dd>12 000 ₸</dd>
+              <dt>Статус</dt><dd><span class="badge-status paid">оплачено</span></dd>
+            </dl>
+          </div>
+          <div class="qr"><div class="grid"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

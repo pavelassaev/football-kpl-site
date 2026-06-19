@@ -1,0 +1,27 @@
+{{define "content"}}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>Вход</h1>
+    <p class="muted" style="margin-top:0;">Войдите, чтобы покупать билеты и видеть свои заказы.</p>
+    {{if .Err}}<div class="alert err">{{.Err}}</div>{{end}}
+    <form method="post" action="/login">
+      <input type="hidden" name="next" value="{{.Data.Next}}">
+      <div class="field">
+        <label>E-mail</label>
+        <input class="input" type="email" name="email" value="{{.Data.Email}}" placeholder="you@example.com" required autofocus>
+      </div>
+      <div class="field">
+        <label>Пароль</label>
+        <input class="input" type="password" name="password" placeholder="••••••••" required>
+      </div>
+      <button class="btn btn-primary btn-block btn-lg" type="submit">Войти</button>
+    </form>
+    <div class="auth-switch">Нет аккаунта? <a href="/register">Зарегистрироваться</a></div>
+    <div class="alert ok" style="margin-top:20px; margin-bottom:0; font-size:13px;">
+      <strong>Демо-доступ:</strong><br>
+      Болельщик — fan@qpl.kz / fan123<br>
+      Админ — admin@qpl.kz / admin123
+    </div>
+  </div>
+</div>
+{{end}}

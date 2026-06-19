@@ -1,0 +1,27 @@
+{{define "content"}}
+<div class="page-head">
+  <div class="wrap">
+    <div>
+      <div class="crumbs"><a href="/">{{$.T "nav.home"}}</a> / {{$.T "nav.clubs"}}</div>
+      <h1>{{$.T "p.clubs"}}</h1>
+    </div>
+    <span class="muted">{{len .Data.Teams}} · 2026</span>
+  </div>
+</div>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="grid-4">
+      {{range .Data.Teams}}
+      <a class="club-card" href="/clubs/{{.Slug}}">
+        {{template "crest" dict "T" . "Size" "xl"}}
+        <div>
+          <div class="cn">{{.Name}}</div>
+          <div class="meta">{{.City}} · осн. {{.Founded}}</div>
+        </div>
+      </a>
+      {{end}}
+    </div>
+  </div>
+</section>
+{{end}}

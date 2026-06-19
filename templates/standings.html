@@ -1,0 +1,58 @@
+{{define "content"}}
+<div class="page-head">
+  <div class="wrap">
+    <div>
+      <div class="crumbs"><a href="/">{{$.T "nav.home"}}</a> / {{$.T "nav.table"}}</div>
+      <h1>{{$.T "p.standings"}}</h1>
+    </div>
+    <div class="flex gap items-center" style="font-size:13px; color:var(--ink-2); flex-wrap:wrap;">
+      <span class="flex items-center gap-sm"><span style="width:10px;height:10px;border-radius:3px;background:var(--accent);"></span>{{$.T "z.ucl"}}</span>
+      <span class="flex items-center gap-sm"><span style="width:10px;height:10px;border-radius:3px;background:#2a7de1;"></span>{{$.T "z.uel"}}</span>
+      <span class="flex items-center gap-sm"><span style="width:10px;height:10px;border-radius:3px;background:var(--live);"></span>{{$.T "z.rel"}}</span>
+    </div>
+  </div>
+</div>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="card" style="overflow:hidden;">
+      <table class="table">
+        <thead>
+          <tr>
+            <th class="team-col">Команда</th>
+            <th>И</th><th>В</th><th>Н</th><th>П</th><th>ЗМ</th><th>ПМ</th><th>РМ</th><th>О</th>
+            <th style="text-align:right; padding-right:18px;">Форма</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Data.Standings}}
+          <tr class="{{if le .Pos 2}}zone-ucl{{else if le .Pos 4}}zone-uel{{else if ge .Pos 13}}zone-rel{{end}}">
+            <td class="team-col posbar">
+              <a class="team-cell" href="/clubs/{{.Team.Slug}}">
+                <span class="pos">{{.Pos}}</span>
+                {{template "crest" dict "T" .Team "Size" "sm"}}
+                {{.Team.Name}}
+              </a>
+            </td>
+            <td>{{.Played}}</td>
+            <td>{{.Won}}</td>
+            <td>{{.Drawn}}</td>
+            <td>{{.Lost}}</td>
+            <td>{{.GF}}</td>
+            <td>{{.GA}}</td>
+            <td>{{signed .GD}}</td>
+            <td class="pts">{{.Points}}</td>
+            <td style="text-align:right; padding-right:14px;">
+              <span class="form-line">
+                {{range .Form}}<span class="fb fb-{{.}}">{{if eq . "W"}}В{{else if eq . "D"}}Н{{else}}П{{end}}</span>{{end}}
+              </span>
+            </td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:13px; margin-top:16px;">Таблица рассчитывается автоматически на основе сыгранных матчей. Победа — 3 очка, ничья — 1 очко. При равенстве очков учитывается разница мячей.</p>
+  </div>
+</section>
+{{end}}

@@ -1,0 +1,58 @@
+{{define "content"}}
+{{$m := .Data.Match}}
+<div class="page-head">
+  <div class="wrap">
+    <div>
+      <div class="crumbs"><a href="/">{{$.T "nav.home"}}</a> / <a href="/matches">{{$.T "nav.matches"}}</a> / {{$.T "c.round"}} {{$m.Round}}</div>
+      <h1 style="font-size:28px;">{{$m.Home.Name}} — {{$m.Away.Name}}</h1>
+    </div>
+  </div>
+</div>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="hero-feature" style="min-height:auto;">
+      <div class="pitch-lines"></div>
+      <div class="top-row">
+        <span class="chip">{{$.T "c.round"}} {{$m.Round}}</span>
+        {{if $m.Played}}<span class="chip">{{$.T "c.finished"}}</span>{{else}}<span class="chip">{{ruWeekday $m.Date}}, {{ruDate $m.Date}} · {{ruTime $m.Date}}</span>{{end}}
+      </div>
+      <div class="matchup">
+        <a class="side" href="/clubs/{{$m.Home.Slug}}">
+          {{template "crest" dict "T" $m.Home "Size" "xl"}}
+          <span class="nm">{{$m.Home.Name}}</span>
+        </a>
+        {{if $m.Played}}
+          <span style="font-family:var(--font-display); font-weight:900; font-size:48px; letter-spacing:-.04em;">{{$m.HomeScore.Int64}} : {{$m.AwayScore.Int64}}</span>
+        {{else}}
+          <span class="vs">VS</span>
+        {{end}}
+        <a class="side" href="/clubs/{{$m.Away.Slug}}">
+          {{template "crest" dict "T" $m.Away "Size" "xl"}}
+          <span class="nm">{{$m.Away.Name}}</span>
+        </a>
+      </div>
+      <div class="meta" style="justify-content:center;">
+        <span>📍 <b>{{$m.Stadium}}</b>, {{$m.Home.City}}</span>
+      </div>
+    </div>
+
+    {{if .Data.Tickets}}
+    <div class="mt-lg">
+      <div class="sec-head"><h2 style="font-size:22px;">{{$.T "nav.tickets"}}</h2></div>
+      <div class="grid-3">
+        {{range .Data.Tickets}}
+        <div class="card pad">
+          <div class="flex items-center gap-sm" style="margin-bottom:10px;"><span style="width:12px;height:12px;border-radius:4px;background:{{.Color}};"></span><strong style="font-family:var(--font-display); font-size:16px;">{{.Name}}</strong></div>
+          <div class="muted" style="font-size:13px;">{{.Sector}}</div>
+          <div style="font-family:var(--font-display); font-weight:800; font-size:26px; margin:10px 0 4px;">{{money .Price}}</div>
+          <div class="muted" style="font-size:12.5px;">Свободно мест: {{num .Available}}</div>
+        </div>
+        {{end}}
+      </div>
+      <a class="btn btn-primary btn-lg mt-lg" href="/tickets/{{$m.ID}}">{{$.T "c.buy_tickets"}} →</a>
+    </div>
+    {{end}}
+  </div>
+</section>
+{{end}}

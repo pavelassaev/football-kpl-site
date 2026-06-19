@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qazaqstan Premier League — Главная</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../static/css/styles.css">
+</head>
+<body>
+
+<!-- ===== Top utility bar ===== -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="langs">
+      <a class="lang active">RU</a>
+      <a class="lang">KZ</a>
+      <a class="lang">EN</a>
+    </div>
+    <div class="util">
+      <a>Сезон 2026</a>
+      <a href="login.html">Войти</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Header ===== -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="mark"></span>
+      <span>
+        <span class="word">QPL<b>.</b></span>
+        <span class="sub">Qazaqstan Premier League</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a class="active" href="index.html">Главная</a>
+      <a href="standings.html">Таблица</a>
+      <a href="matches.html">Матчи</a>
+      <a href="clubs.html">Клубы</a>
+      <a href="scorers.html">Бомбардиры</a>
+      <a href="news.html">Новости</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn-primary btn-sm" href="tickets.html">Билеты</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+
+      <!-- Featured match -->
+      <div class="hero-feature">
+        <div class="pitch-lines"></div>
+        <div class="top-row">
+          <span class="chip">Тур 18 · Центральный матч</span>
+          <span class="chip">Сб, 13 июня · 19:00</span>
+        </div>
+        <div>
+          <div class="matchup">
+            <div class="side">
+              <span class="crest xl" style="--c:#F5C518; color:#15161a;">КАЙ</span>
+              <span class="nm">Кайрат</span>
+            </div>
+            <span class="vs">VS</span>
+            <div class="side">
+              <span class="crest xl" style="--c:#1FA0E0;">АСТ</span>
+              <span class="nm">Астана</span>
+            </div>
+          </div>
+          <div class="meta" style="justify-content:center;">
+            <span>📍 <b>Центральный стадион</b>, Алматы</span>
+            <span>Вместимость <b>23 804</b></span>
+          </div>
+        </div>
+        <div class="feat-foot">
+          <div class="meta">
+            <span>Билеты от <b>3 000 ₸</b></span>
+          </div>
+          <a class="btn btn-primary" href="tickets.html">Купить билеты →</a>
+        </div>
+      </div>
+
+      <!-- Side: mini standings -->
+      <div class="hero-side">
+        <div class="mini-standings">
+          <div class="mh">
+            <h3>Турнирная таблица</h3>
+            <a class="link" href="standings.html" style="font-size:13px; color:var(--accent-ink); font-weight:700;">Вся таблица →</a>
+          </div>
+          <table class="table compact">
+            <thead>
+              <tr><th class="team-col">#</th><th>И</th><th>РМ</th><th>О</th></tr>
+            </thead>
+            <tbody>
+              <tr class="zone-ucl">
+                <td class="team-col posbar"><div class="team-cell"><span class="pos">1</span><span class="crest sm" style="--c:#1FA0E0;">АСТ</span>Астана</div></td>
+                <td>17</td><td>+24</td><td class="pts">41</td>
+              </tr>
+              <tr class="zone-ucl">
+                <td class="team-col posbar"><div class="team-cell"><span class="pos">2</span><span class="crest sm" style="--c:#F5C518; color:#15161a;">КАЙ</span>Кайрат</div></td>
+                <td>17</td><td>+21</td><td class="pts">39</td>
+              </tr>
+              <tr class="zone-uel">
+                <td class="team-col posbar"><div class="team-cell"><span class="pos">3</span><span class="crest sm" style="--c:#1B4DA0;">ТОБ</span>Тобол</div></td>
+                <td>17</td><td>+12</td><td class="pts">33</td>
+              </tr>
+              <tr class="zone-uel">
+                <td class="team-col posbar"><div class="team-cell"><span class="pos">4</span><span class="crest sm" style="--c:#C8102E;">АКТ</span>Актобе</div></td>
+                <td>17</td><td>+9</td><td class="pts">30</td>
+              </tr>
+              <tr>
+                <td class="team-col posbar"><div class="team-cell"><span class="pos">5</span><span class="crest sm" style="--c:#0E5AA7;">ОРД</span>Ордабасы</div></td>
+                <td>17</td><td>+4</td><td class="pts">27</td>
+              </tr>
+              <tr>
+                <td class="team-col posbar"><div class="team-cell"><span class="pos">6</span><span class="crest sm" style="--c:#14306B;">ЖЕН</span>Жеңіс</div></td>
+                <td>17</td><td>+2</td><td class="pts">25</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== Latest results ===== -->
+<section class="section tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Тур 17 · Результаты</h2>
+      <a class="link" href="matches.html">Все матчи →</a>
+    </div>
+    <div class="results-strip">
+      <a class="match-mini" href="matches.html">
+        <div class="mm-top"><span>7 июня</span><span>ЗАВЕРШЁН</span></div>
+        <div class="mm-row win"><span class="t"><span class="crest sm" style="--c:#1FA0E0;">АСТ</span>Астана</span><span class="sc">2</span></div>
+        <div class="mm-row lose"><span class="t"><span class="crest sm" style="--c:#2AA7DF;">АТЫ</span>Атырау</span><span class="sc">0</span></div>
+      </a>
+      <a class="match-mini" href="matches.html">
+        <div class="mm-top"><span>7 июня</span><span>ЗАВЕРШЁН</span></div>
+        <div class="mm-row win"><span class="t"><span class="crest sm" style="--c:#F5C518; color:#15161a;">КАЙ</span>Кайрат</span><span class="sc">3</span></div>
+        <div class="mm-row lose"><span class="t"><span class="crest sm" style="--c:#E8731C;">ҰЛЫ</span>Ұлытау</span><span class="sc">1</span></div>
+      </a>
+      <a class="match-mini" href="matches.html">
+        <div class="mm-top"><span>8 июня</span><span>ЗАВЕРШЁН</span></div>
+        <div class="mm-row"><span class="t"><span class="crest sm" style="--c:#1B4DA0;">ТОБ</span>Тобол</span><span class="sc">1</span></div>
+        <div class="mm-row"><span class="t"><span class="crest sm" style="--c:#C8102E;">АКТ</span>Актобе</span><span class="sc">1</span></div>
+      </a>
+      <a class="match-mini" href="matches.html">
+        <div class="mm-top"><span>8 июня</span><span>ЗАВЕРШЁН</span></div>
+        <div class="mm-row win"><span class="t"><span class="crest sm" style="--c:#0E5AA7;">ОРД</span>Ордабасы</span><span class="sc">2</span></div>
+        <div class="mm-row lose"><span class="t"><span class="crest sm" style="--c:#11998E;">ТҰР</span>Туран</span><span class="sc">1</span></div>
+      </a>
+      <a class="match-mini" href="matches.html">
+        <div class="mm-top"><span>8 июня</span><span>ЗАВЕРШЁН</span></div>
+        <div class="mm-row"><span class="t"><span class="crest sm" style="--c:#1B8A4C;">ҚЫЗ</span>Қызылжар</span><span class="sc">0</span></div>
+        <div class="mm-row"><span class="t"><span class="crest sm" style="--c:#B11226;">ЕЛІ</span>Елимай</span><span class="sc">0</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== News + scorers ===== -->
+<section class="section">
+  <div class="wrap">
+    <div style="display:grid; grid-template-columns: 1fr 340px; gap: 40px; align-items:start;">
+
+      <div>
+        <div class="sec-head">
+          <h2>Новости лиги</h2>
+          <a class="link" href="news.html">Все новости →</a>
+        </div>
+        <div class="news-grid">
+          <a class="news-card feature" href="article.html">
+            <div class="news-thumb"><div class="ph"><span>фото с матча</span></div></div>
+            <div class="news-body">
+              <div class="nmeta"><span class="tag-kicker">Главное</span><span>9 июня</span></div>
+              <h3>Астана укрепляет лидерство перед центральным матчем тура с Кайратом</h3>
+              <p>Действующий чемпион выиграл пятый матч подряд и сохраняет двухочковый отрыв на вершине таблицы.</p>
+            </div>
+          </a>
+          <a class="news-card" href="article.html">
+            <div class="news-thumb"><div class="ph"><span>портрет игрока</span></div></div>
+            <div class="news-body">
+              <div class="nmeta"><span class="tag-kicker">Трансферы</span><span>9 июня</span></div>
+              <h3>Тобол объявил о подписании нового нападающего</h3>
+            </div>
+          </a>
+          <a class="news-card" href="article.html">
+            <div class="news-thumb"><div class="ph"><span>фото со стадиона</span></div></div>
+            <div class="news-body">
+              <div class="nmeta"><span class="tag-kicker">Интервью</span><span>8 июня</span></div>
+              <h3>Главный тренер Актобе — о борьбе за еврокубки</h3>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-head"><h2 style="font-size:22px;">Бомбардиры</h2></div>
+        <div class="card pad">
+          <div class="scorer-row">
+            <span class="rk">1</span>
+            <span class="crest" style="--c:#F5C518; color:#15161a;">КАЙ</span>
+            <span class="who"><div class="nm">Ислам Чесноков</div><div class="cl">Кайрат</div></span>
+            <span class="g">14<small>голов</small></span>
+          </div>
+          <div class="scorer-row">
+            <span class="rk">2</span>
+            <span class="crest" style="--c:#1FA0E0;">АСТ</span>
+            <span class="who"><div class="nm">Марат Биков</div><div class="cl">Астана</div></span>
+            <span class="g">12<small>голов</small></span>
+          </div>
+          <div class="scorer-row">
+            <span class="rk">3</span>
+            <span class="crest" style="--c:#1B4DA0;">ТОБ</span>
+            <span class="who"><div class="nm">Данияр Усенов</div><div class="cl">Тобол</div></span>
+            <span class="g">11<small>голов</small></span>
+          </div>
+          <div class="scorer-row">
+            <span class="rk">4</span>
+            <span class="crest" style="--c:#C8102E;">АКТ</span>
+            <span class="who"><div class="nm">Тимур Досов</div><div class="cl">Актобе</div></span>
+            <span class="g">9<small>голов</small></span>
+          </div>
+          <div class="scorer-row">
+            <span class="rk">5</span>
+            <span class="crest" style="--c:#0E5AA7;">ОРД</span>
+            <span class="who"><div class="nm">Алишер Жаксыбеков</div><div class="cl">Ордабасы</div></span>
+            <span class="g">8<small>голов</small></span>
+          </div>
+          <a class="btn btn-ghost btn-block mt" href="scorers.html">Полный список</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html">
+        <span class="mark"></span>
+        <span>
+          <span class="word">QPL<b>.</b></span>
+          <span class="sub">Qazaqstan Premier League</span>
+        </span>
+      </a>
+      <p style="margin-top:16px; max-width:30ch; font-size:14px;">Высший дивизион профессионального футбола Казахстана. Учебный проект.</p>
+    </div>
+    <div>
+      <h4>Лига</h4>
+      <a href="standings.html">Турнирная таблица</a>
+      <a href="matches.html">Календарь</a>
+      <a href="clubs.html">Клубы</a>
+      <a href="scorers.html">Бомбардиры</a>
+    </div>
+    <div>
+      <h4>Болельщикам</h4>
+      <a href="tickets.html">Билеты</a>
+      <a href="news.html">Новости</a>
+      <a href="login.html">Личный кабинет</a>
+    </div>
+    <div>
+      <h4>Сезон</h4>
+      <a>2026 / Премьер-лига</a>
+      <a>14 клубов</a>
+      <a>Регламент</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="foot-bottom">
+      <span>© 2026 QPL — учебный проект. Не является официальным сайтом.</span>
+      <span class="mono">Go · SQLite · html/template</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

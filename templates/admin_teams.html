@@ -1,0 +1,28 @@
+{{define "content"}}
+<div class="admin-head">
+  <h1>Команды</h1>
+  <a class="btn btn-primary btn-sm" href="/admin/teams/new">+ Добавить команду</a>
+</div>
+<div class="data-table">
+  <table>
+    <thead><tr><th>Клуб</th><th>Город</th><th>Стадион</th><th>Вмест.</th><th>Тренер</th><th></th></tr></thead>
+    <tbody>
+      {{range .Data.Teams}}
+      <tr>
+        <td><div class="team-cell" style="font-weight:700;">{{template "crest" dict "T" . "Size" "sm"}}{{.Name}}</div></td>
+        <td>{{.City}}</td>
+        <td>{{.Stadium}}</td>
+        <td>{{num .Capacity}}</td>
+        <td>{{.Coach}}</td>
+        <td style="text-align:right; white-space:nowrap;">
+          <a class="btn btn-outline btn-sm" href="/admin/teams/{{.ID}}/edit">Изменить</a>
+          <form method="post" action="/admin/teams/{{.ID}}/delete" style="display:inline;" onsubmit="return confirm('Удалить команду {{.Name}}?');">
+            <button class="btn btn-ghost btn-sm" type="submit" style="color:var(--live);">Удалить</button>
+          </form>
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}

@@ -1,0 +1,26 @@
+{{define "content"}}
+<div class="admin-head">
+  <h1>Матчи</h1>
+  <span class="muted">Внесение результатов · {{len .Data.Matches}} матчей</span>
+</div>
+<div class="data-table">
+  <table>
+    <thead><tr><th>Тур</th><th>Дата</th><th>Матч</th><th>Счёт</th><th>Статус</th><th></th></tr></thead>
+    <tbody>
+      {{range .Data.Matches}}
+      <tr>
+        <td class="mono">{{.Round}}</td>
+        <td class="mono" style="white-space:nowrap;">{{ruDateShort .Date}}</td>
+        <td>{{.Home.Name}} — {{.Away.Name}}</td>
+        <td>{{if .Played}}<strong>{{.HomeScore.Int64}} : {{.AwayScore.Int64}}</strong>{{else}}<span class="muted">—</span>{{end}}</td>
+        <td>
+          {{if eq .Status "finished"}}<span class="badge-status paid">завершён</span>
+          {{else}}<span class="badge-status pending">запланирован</span>{{end}}
+        </td>
+        <td style="text-align:right;"><a class="btn btn-outline btn-sm" href="/admin/matches/{{.ID}}/edit">Результат</a></td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}

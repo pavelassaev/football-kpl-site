@@ -1,0 +1,40 @@
+{{define "content"}}
+<div class="page-head">
+  <div class="wrap">
+    <div>
+      <div class="crumbs"><a href="/">{{$.T "nav.home"}}</a> / {{$.T "nav.scorers"}}</div>
+      <h1>{{$.T "p.scorers"}}</h1>
+    </div>
+    <span class="muted">{{$.T "p.scorers_sub"}}</span>
+  </div>
+</div>
+
+<section class="section tight">
+  <div class="wrap" style="max-width:840px;">
+    <div class="card" style="overflow:hidden;">
+      <table class="table">
+        <thead>
+          <tr><th style="width:48px;">#</th><th class="team-col">Игрок</th><th class="team-col">Клуб</th><th>Матчи</th><th>Передачи</th><th>Голы</th></tr>
+        </thead>
+        <tbody>
+          {{range $i, $p := .Data.Scorers}}
+          <tr>
+            <td class="pos">{{add $i 1}}</td>
+            <td class="team-col"><strong>{{$p.Name}}</strong></td>
+            <td class="team-col">
+              <a class="team-cell" href="/clubs/{{$p.TeamSlug}}" style="font-weight:600;">
+                {{template "crest" dict "T" (dict "Color" $p.TeamColor "Short" $p.TeamShort) "Size" "sm"}}
+                {{$p.TeamName}}
+              </a>
+            </td>
+            <td>{{$p.Apps}}</td>
+            <td>{{$p.Assists}}</td>
+            <td class="pts" style="font-size:18px;">{{$p.Goals}}</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{{end}}

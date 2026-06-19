@@ -1,0 +1,52 @@
+{{define "content"}}
+{{$d := .Data}}
+<div class="page-head">
+  <div class="wrap">
+    <div>
+      <div class="crumbs"><a href="/">{{$.T "nav.home"}}</a> / {{$.T "nav.matches"}}</div>
+      <h1>{{$.T "p.matches"}}</h1>
+    </div>
+    <a class="btn btn-ghost" href="/tickets">{{$.T "nav.tickets"}} →</a>
+  </div>
+</div>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="round-nav">
+      {{range $d.Rounds}}
+      <a class="round-pill {{if eq . $d.Selected}}active{{end}} {{if eq . $d.Current}}current{{end}}" href="/matches?round={{.}}">{{.}}</a>
+      {{end}}
+    </div>
+
+    <div class="card" style="overflow:hidden;">
+      <div class="flex between items-center" style="padding:16px 20px; border-bottom:1px solid var(--line); background:var(--bg-soft);">
+        <strong style="font-family:var(--font-display); font-size:17px;">{{$.T "c.round"}} {{$d.Selected}}</strong>
+        {{if eq $d.Selected $d.Current}}<span class="chip green">{{$.T "c.current_round"}}</span>{{end}}
+      </div>
+      <div class="fixtures">
+        {{range $d.Matches}}
+        <div class="fixture">
+          <div class="fx-date">{{ruWeekday .Date}}, {{ruDateShort .Date}}<br>{{ruTime .Date}}</div>
+          <a class="fx-home" href="/clubs/{{.Home.Slug}}">{{.Home.Name}} {{template "crest" dict "T" .Home "Size" "sm"}}</a>
+          <div class="fx-mid">
+            {{if .Played}}
+              <a class="score-box" href="/matches/{{.ID}}">{{.HomeScore.Int64}}<span style="opacity:.4;">:</span>{{.AwayScore.Int64}}</a>
+            {{else}}
+              <a class="vs-box" href="/matches/{{.ID}}">VS</a>
+            {{end}}
+          </div>
+          <a class="fx-away" href="/clubs/{{.Away.Slug}}">{{template "crest" dict "T" .Away "Size" "sm"}} {{.Away.Name}}</a>
+          <div class="fx-action">
+            {{if .Played}}
+              <a class="btn btn-outline btn-sm" href="/matches/{{.ID}}">→</a>
+            {{else}}
+              <a class="btn btn-primary btn-sm" href="/tickets/{{.ID}}">{{$.T "nav.tickets"}}</a>
+            {{end}}
+          </div>
+        </div>
+        {{end}}
+      </div>
+    </div>
+  </div>
+</section>
+{{end}}
